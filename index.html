@@ -463,6 +463,7 @@
     color: var(--terracotta);
     font-size: 0.9rem;
     font-weight: 600;
+    cursor: pointer;
   }
   .pkg-tab.active {
     background: var(--terracotta);
@@ -495,6 +496,12 @@
   }
   .pkg-list { list-style: none; display: grid; gap: 8px; font-size: 0.9rem; color: var(--muted); }
   .pkg-list li::before { content: '✓ '; color: var(--sage); font-weight: 700; }
+  .pkg-cta { margin-top: 14px; }
+  .pkg-cta .btn-primary {
+    padding: 10px 20px;
+    font-size: 0.85rem;
+    margin-right: 0;
+  }
   .addons-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -519,6 +526,12 @@
     margin-bottom: 4px;
   }
   .addon-card p { color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+  .addon-cta { margin-top: 10px; }
+  .addon-cta .btn-primary {
+    padding: 8px 16px;
+    font-size: 0.78rem;
+    margin-right: 0;
+  }
 
   /* ── TESTIMONIALS ── */
   #testimonials { text-align: center; }
@@ -918,44 +931,46 @@
   <p class="section-sub">Choose the right package for your current journey, then add targeted services as needed.</p>
 
   <div class="packages-tabs">
-    <div class="pkg-tab active">8-9 Students</div>
-    <div class="pkg-tab">10-12 Students</div>
-    <div class="pkg-tab">College Graduates</div>
-    <div class="pkg-tab">Working Professionals</div>
+    <div class="pkg-tab active" data-track="8-9">8-9 Students</div>
+    <div class="pkg-tab" data-track="10-12">10-12 Students</div>
+    <div class="pkg-tab" data-track="college">College Graduates</div>
+    <div class="pkg-tab" data-track="working">Working Professionals</div>
   </div>
 
   <div class="pkg-grid">
     <div class="pkg-card">
-      <h4>Discover</h4>
-      <div class="pkg-price">Rs. 5,500</div>
-      <ul class="pkg-list">
+      <h4 id="pkg-standard-title">Discover</h4>
+      <div class="pkg-price" id="pkg-standard-price">Rs. 5,500</div>
+      <ul class="pkg-list" id="pkg-standard-list">
         <li>Psychometric assessment for interests</li>
         <li>1 career counselling session</li>
         <li>Lifetime access to Knowledge Gateway</li>
         <li>Invites to live webinars by industry experts</li>
       </ul>
+      <div class="pkg-cta"><a href="#contact" class="btn-primary">Get Started</a></div>
     </div>
     <div class="pkg-card">
-      <h4>Discover Plus+</h4>
-      <div class="pkg-price">Rs. 15,000</div>
-      <ul class="pkg-list">
+      <h4 id="pkg-premium-title">Discover Plus+</h4>
+      <div class="pkg-price" id="pkg-premium-price">Rs. 15,000</div>
+      <ul class="pkg-list" id="pkg-premium-list">
         <li>Psychometric assessments for interests, personality and abilities</li>
         <li>8 counselling sessions till graduation</li>
         <li>Lifetime access to Knowledge Gateway</li>
         <li>Customized reports and guidance support</li>
       </ul>
+      <div class="pkg-cta"><a href="#contact" class="btn-primary">Get Started</a></div>
     </div>
   </div>
 
   <h3 class="section-heading" style="font-size:1.9rem; margin-bottom:10px;">Customize Your Mentorship Plan</h3>
   <p class="section-sub" style="margin-bottom:22px;">Pick one or more focused services based on your immediate need.</p>
   <div class="addons-grid">
-    <div class="addon-card"><h5>CV Building</h5><div class="price">Rs. 2,000</div><p>Build a CV that stands out and improves interview chances.</p></div>
-    <div class="addon-card"><h5>LinkedIn Profile Building</h5><div class="price">Rs. 2,000</div><p>Upgrade your LinkedIn profile to showcase your strengths clearly.</p></div>
-    <div class="addon-card"><h5>Job Application Strategy</h5><div class="price">Rs. 4,000</div><p>Create an effective pipeline with targeted applications.</p></div>
-    <div class="addon-card"><h5>Career Report + Counselling</h5><div class="price">Rs. 4,000</div><p>Use your psychometric report with expert interpretation.</p></div>
-    <div class="addon-card"><h5>Overseas Admission: SOP Review</h5><div class="price">Rs. 2,500</div><p>Get your SOP reviewed by admissions experts.</p></div>
-    <div class="addon-card"><h5>Interview Prep Session</h5><div class="price">Rs. 2,000</div><p>Prepare for interviews with practical, role-specific coaching.</p></div>
+    <div class="addon-card"><h5>CV Building</h5><div class="price">Rs. 2,000</div><p>Build a CV that stands out and improves interview chances.</p><div class="addon-cta"><a href="#contact" class="btn-primary">Get Started</a></div></div>
+    <div class="addon-card"><h5>LinkedIn Profile Building</h5><div class="price">Rs. 2,000</div><p>Upgrade your LinkedIn profile to showcase your strengths clearly.</p><div class="addon-cta"><a href="#contact" class="btn-primary">Get Started</a></div></div>
+    <div class="addon-card"><h5>Job Application Strategy</h5><div class="price">Rs. 4,000</div><p>Create an effective pipeline with targeted applications.</p><div class="addon-cta"><a href="#contact" class="btn-primary">Get Started</a></div></div>
+    <div class="addon-card"><h5>Career Report + Counselling</h5><div class="price">Rs. 4,000</div><p>Use your psychometric report with expert interpretation.</p><div class="addon-cta"><a href="#contact" class="btn-primary">Get Started</a></div></div>
+    <div class="addon-card"><h5>Overseas Admission: SOP Review</h5><div class="price">Rs. 2,500</div><p>Get your SOP reviewed by admissions experts.</p><div class="addon-cta"><a href="#contact" class="btn-primary">Get Started</a></div></div>
+    <div class="addon-card"><h5>Interview Prep Session</h5><div class="price">Rs. 2,000</div><p>Prepare for interviews with practical, role-specific coaching.</p><div class="addon-cta"><a href="#contact" class="btn-primary">Get Started</a></div></div>
   </div>
 </section>
 
@@ -1107,6 +1122,138 @@
   <div class="footer-links">
     <a href="#hero">Home</a>
     <a href="#about">About</a>
-    </div></footer></body></html>
+    </div></footer>
+
+<script>
+  (function() {
+    const plans = {
+      "8-9": {
+        standard: {
+          title: "Discover",
+          price: "Rs. 5,500",
+          items: [
+            "Psychometric assessment for interests",
+            "1 career counselling session",
+            "Lifetime access to Knowledge Gateway",
+            "Invites to live webinars by industry experts"
+          ]
+        },
+        premium: {
+          title: "Discover Plus+",
+          price: "Rs. 15,000",
+          items: [
+            "Psychometric assessments for interests, personality and abilities",
+            "8 counselling sessions till graduation",
+            "Lifetime access to Knowledge Gateway",
+            "Customized reports and guidance support"
+          ]
+        }
+      },
+      "10-12": {
+        standard: {
+          title: "Achieve Online",
+          price: "Rs. 5,999",
+          items: [
+            "Psychometric assessment to measure interests, personality and abilities",
+            "1 career counselling session",
+            "Lifetime access to Knowledge Gateway",
+            "Pre-recorded webinars by industry experts"
+          ]
+        },
+        premium: {
+          title: "Achieve Plus+",
+          price: "Rs. 10,599",
+          items: [
+            "Psychometric assessment to measure interests, personality and abilities",
+            "4 career counselling sessions",
+            "Lifetime access to Knowledge Gateway",
+            "Attend live webinars by industry experts"
+          ]
+        }
+      },
+      "college": {
+        standard: {
+          title: "Advance Online",
+          price: "Rs. 5,999",
+          items: [
+            "Psychometric assessment to measure interests, personality and abilities",
+            "1 career counselling session",
+            "Lifetime access to Knowledge Gateway",
+            "Career option mapping and report support"
+          ]
+        },
+        premium: {
+          title: "Advance Plus+",
+          price: "Rs. 10,599",
+          items: [
+            "Psychometric assessment to measure interests, personality and abilities",
+            "3 career counselling sessions",
+            "Lifetime access to Knowledge Gateway",
+            "Customized reports with certificate/course guidance"
+          ]
+        }
+      },
+      "working": {
+        standard: {
+          title: "Ascend Online",
+          price: "Rs. 6,499",
+          items: [
+            "Psychometric assessment to measure interests, personality and abilities",
+            "1 career counselling session",
+            "Lifetime access to Knowledge Gateway",
+            "Pre-recorded webinars by industry experts"
+          ]
+        },
+        premium: {
+          title: "Ascend Plus+",
+          price: "Rs. 10,599",
+          items: [
+            "Psychometric assessment to measure interests, personality and abilities",
+            "3 career counselling sessions",
+            "Lifetime access to Knowledge Gateway",
+            "Customized reports with upskilling/course direction"
+          ]
+        }
+      }
+    };
+
+    const tabs = Array.from(document.querySelectorAll(".pkg-tab[data-track]"));
+    const standardTitle = document.getElementById("pkg-standard-title");
+    const standardPrice = document.getElementById("pkg-standard-price");
+    const standardList = document.getElementById("pkg-standard-list");
+    const premiumTitle = document.getElementById("pkg-premium-title");
+    const premiumPrice = document.getElementById("pkg-premium-price");
+    const premiumList = document.getElementById("pkg-premium-list");
+
+    function renderList(listEl, items) {
+      listEl.innerHTML = "";
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        listEl.appendChild(li);
+      });
+    }
+
+    function renderPlan(track) {
+      const plan = plans[track];
+      if (!plan) return;
+      standardTitle.textContent = plan.standard.title;
+      standardPrice.textContent = plan.standard.price;
+      renderList(standardList, plan.standard.items);
+      premiumTitle.textContent = plan.premium.title;
+      premiumPrice.textContent = plan.premium.price;
+      renderList(premiumList, plan.premium.items);
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderPlan(tab.getAttribute("data-track"));
+      });
+    });
+  })();
+</script>
+</body></html>
 
 
